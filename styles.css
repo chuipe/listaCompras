@@ -1,0 +1,162 @@
+:root {
+  --bg: #f5f7fb;
+  --panel: #ffffff;
+  --primary: #3055d0;
+  --primary-soft: #d4e0ff;
+  --text: #1d2939;
+  --muted: #5f6b7d;
+  --danger: #e63946;
+  --danger-soft: #ffe5e9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, system-ui, sans-serif;
+  background: linear-gradient(180deg, #edf2fb 0%, #f9fbff 100%);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  padding: 32px 16px;
+}
+
+.app-shell {
+  width: min(720px, 100%);
+  background: var(--panel);
+  border-radius: 28px;
+  box-shadow: 0 24px 80px rgba(16, 38, 96, 0.12);
+  padding: 32px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: clamp(2rem, 3vw, 2.75rem);
+}
+
+header p {
+  margin: 12px 0 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.add-item {
+  margin-top: 28px;
+  display: flex;
+  gap: 12px;
+}
+
+.add-item input {
+  flex: 1;
+  border: 1px solid #d6dbe8;
+  border-radius: 16px;
+  padding: 16px 18px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.add-item input:focus {
+  border-color: var(--primary);
+}
+
+.add-item button {
+  border: none;
+  border-radius: 16px;
+  padding: 16px 24px;
+  font-weight: 700;
+  color: white;
+  background: var(--primary);
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.add-item button:hover {
+  transform: translateY(-1px);
+  background: #2647b5;
+}
+
+.list-card {
+  margin-top: 28px;
+  padding: 24px;
+  background: #f8faff;
+  border: 1px solid #e7eefc;
+  border-radius: 22px;
+}
+
+.list-card h2 {
+  margin: 0 0 12px;
+  font-size: 1.25rem;
+}
+
+.status-text {
+  margin: 0 0 16px;
+  color: var(--muted);
+}
+
+.shopping-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.shopping-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: white;
+  border: 1px solid #e8effb;
+}
+
+.shopping-list li span {
+  word-break: break-word;
+}
+
+.shopping-list button {
+  background: transparent;
+  border: 1px solid #e3e8f0;
+  border-radius: 12px;
+  color: var(--danger);
+  font-weight: 700;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.shopping-list button:hover {
+  background: var(--danger-soft);
+  border-color: #f5c2ca;
+}
+
+.actions {
+  margin-top: 24px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.secondary {
+  background: transparent;
+  border: 1px solid #cbd5e1;
+  color: var(--text);
+}
+
+.secondary:hover {
+  background: #f1f5f9;
+}
+
+@media (max-width: 540px) {
+  .add-item {
+    flex-direction: column;
+  }
+
+  .add-item button {
+    width: 100%;
+  }
+}
